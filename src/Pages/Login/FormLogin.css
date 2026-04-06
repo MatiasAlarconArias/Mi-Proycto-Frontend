@@ -122,6 +122,21 @@
   box-shadow: 0 0 0 3px rgba(242, 99, 34, 0.08);
 }
 
+.login-error {
+  font-size: 0.8rem;
+  color: #d9342b;
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.btn-login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .login-options {
   display: flex;
   align-items: center;

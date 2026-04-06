@@ -8,6 +8,42 @@ export default function FormLogin() {
   const [remember, setRemember] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleLogin() {
+    setError("");
+
+    if (!email.trim() || !password.trim()) {
+      setError("Completa todos los campos.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.message || "Credenciales incorrectas.");
+        return;
+      }
+
+      const storage = remember ? localStorage : sessionStorage;
+      storage.setItem("token", data.token);
+
+      navigate("/dashboard");
+    } catch {
+      setError("No se pudo conectar al servidor.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <div className="login-root">
@@ -40,9 +76,12 @@ export default function FormLogin() {
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleLogin()}
             />
           </div>
         </div>
+
+        {error && <p className="login-error">{error}</p>}
 
         <div className="login-options">
           <label className="remember-wrap">
@@ -59,8 +98,8 @@ export default function FormLogin() {
           </a>
         </div>
 
-        <button className="btn-login" onClick={() => navigate("/dashboard")}>
-          Iniciar sesión
+        <button className="btn-login" onClick={handleLogin} disabled={loading}>
+          {loading ? "Ingresando..." : "Iniciar sesión"}
         </button>
 
         <div className="login-card-footer">
