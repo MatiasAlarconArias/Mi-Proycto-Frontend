@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./FormLogin.css";
 import Logo from "../../img/logo.webp";
 
 export default function FormLogin() {
+  const navigate = useNavigate();
   const [remember, setRemember] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -57,7 +59,9 @@ export default function FormLogin() {
           </a>
         </div>
 
-        <button className="btn-login">Iniciar sesión</button>
+        <button className="btn-login" onClick={() => navigate("/dashboard")}>
+          Iniciar sesión
+        </button>
 
         <div className="login-card-footer">
           ¿Necesitas ayuda? <a href="#">Contacta a RRHH</a>
