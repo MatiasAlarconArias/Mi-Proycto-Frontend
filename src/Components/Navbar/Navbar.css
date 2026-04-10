@@ -1,0 +1,161 @@
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.sidebar-top {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 0.875rem;
+}
+
+/* Logo */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2rem;
+  padding: 0 0.25rem;
+}
+
+.sidebar-logo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f26322;
+  flex-shrink: 0;
+}
+
+.sidebar-logo-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.03em;
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+/* Nav items */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0.575rem 0.75rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #666;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 0.81rem;
+  font-weight: 400;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+}
+
+.sidebar-nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ccc;
+}
+
+.sidebar-nav-item.active {
+  background: rgba(242, 99, 34, 0.12);
+  color: #f26322;
+  font-weight: 500;
+}
+
+.sidebar-nav-label {
+  flex: 1;
+}
+
+.sidebar-nav-badge {
+  background: #f26322;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 20px;
+  min-width: 17px;
+  text-align: center;
+}
+
+/* Bottom: user + logout */
+.sidebar-bottom {
+  padding: 0.875rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f26322;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.sidebar-user-email {
+  font-size: 0.72rem;
+  color: #ccc;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+.sidebar-user-role {
+  font-size: 0.63rem;
+  color: #555;
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+.sidebar-logout {
+  width: 100%;
+  padding: 0.45rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: #555;
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.sidebar-logout:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #999;
+  border-color: rgba(255, 255, 255, 0.18);
+}

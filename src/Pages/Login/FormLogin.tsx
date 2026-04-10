@@ -35,7 +35,10 @@ export default function FormLogin() {
       }
 
       const storage = remember ? localStorage : sessionStorage;
-      storage.setItem("token", data.token);
+      const token = data.data?.token ?? data.token;
+      const user  = data.data?.user  ?? data.user;
+      storage.setItem("token", token);
+      if (user) storage.setItem("user", JSON.stringify(user));
 
       navigate("/dashboard");
     } catch {
