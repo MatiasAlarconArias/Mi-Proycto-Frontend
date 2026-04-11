@@ -1,0 +1,64 @@
+/* ── Modal variantes ─────────────────────────────────────────────────────── */
+
+.modal-lg {
+  max-width: 680px;
+}
+
+.modal-subtitle {
+  font-size: 0.76rem;
+  color: var(--gray-500);
+  margin-top: 0.2rem;
+}
+
+/* ── Info view (modal ver empleado) ──────────────────────────────────────── */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.info-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: 8px;
+}
+
+.info-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--gray-400);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.info-value {
+  font-size: 0.83rem;
+  color: var(--black);
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.info-timestamps {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.71rem;
+  color: var(--gray-400);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--gray-100);
+  margin-top: 0.25rem;
+}
+
+/* ── Input deshabilitado (ej: RUT al editar) ─────────────────────────────── */
+
+.form-field input:disabled {
+  background: var(--gray-100);
+  color: var(--gray-500);
+  cursor: not-allowed;
+  border-color: var(--gray-200);
+}

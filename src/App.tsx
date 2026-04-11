@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import './App.css';
 import FormLogin    from './Pages/Login/FormLogin';
 import Dashboard    from './Pages/Dashboard/Dashboard';
 import Empleados    from './Pages/Dashboard/sections/Empleados';
