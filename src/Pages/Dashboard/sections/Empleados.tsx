@@ -44,6 +44,7 @@ interface FormData {
   isapre:          string;
   createUser:      boolean;
   password:        string;
+  role:            'employee' | 'manager';
 }
 
 const EMPTY_FORM: FormData = {
@@ -65,6 +66,7 @@ const EMPTY_FORM: FormData = {
   isapre:          '',
   createUser:      true,
   password:        '',
+  role:            'employee',
 };
 
 function empToForm(emp: Employee): FormData {
@@ -87,6 +89,7 @@ function empToForm(emp: Employee): FormData {
     isapre:          emp.isapre          ?? '',
     createUser:      false,
     password:        '',
+    role:            'employee',
   };
 }
 
@@ -134,6 +137,188 @@ function InfoField({ label, value }: { label: string; value?: string | number | 
       <span className="info-label">{label}</span>
       <span className="info-value">{value ?? '—'}</span>
     </div>
+  );
+}
+
+// ── Sub-component: form fields ────────────────────────────────────────────────
+
+interface FormFieldsProps {
+  form:      FormData;
+  setForm:   React.Dispatch<React.SetStateAction<FormData>>;
+  isEdit:    boolean;
+  employees: Employee[];
+  editingId: string;
+}
+
+function FormFields({ form, setForm, isEdit, employees, editingId }: FormFieldsProps) {
+  const managerOptions = employees.filter(e => e.status === 'active' && e.id !== editingId);
+  return (
+    <>
+      <p className="form-section-label">Datos personales</p>
+      <div className="form-grid">
+        <div className="form-field">
+          <label>RUT <span className="req">*</span></label>
+          <input
+            placeholder="12.345.678-9"
+            value={form.rut}
+            onChange={e => setForm(f => ({ ...f, rut: e.target.value }))}
+            required
+            disabled={isEdit}
+          />
+        </div>
+        <div className="form-field">
+          <label>Nombre <span className="req">*</span></label>
+          <input
+            placeholder="Ana"
+            value={form.nombre}
+            onChange={e => setForm(f => ({ ...f, nombre: e.target.value }))}
+            required
+          />
+        </div>
+        <div className="form-field">
+          <label>Apellido <span className="req">*</span></label>
+          <input
+            placeholder="García"
+            value={form.apellido}
+            onChange={e => setForm(f => ({ ...f, apellido: e.target.value }))}
+            required
+          />
+        </div>
+        <div className="form-field">
+          <label>Email <span className="req">*</span></label>
+          <input
+            type="email"
+            placeholder="ana@empresa.cl"
+            value={form.email}
+            onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+            required
+          />
+        </div>
+        <div className="form-field">
+          <label>Teléfono</label>
+          <input
+            placeholder="+56 9 1234 5678"
+            value={form.telefono}
+            onChange={e => setForm(f => ({ ...f, telefono: e.target.value }))}
+          />
+        </div>
+      </div>
+
+      <p className="form-section-label">Datos laborales</p>
+      <div className="form-grid">
+        <div className="form-field">
+          <label>Cargo <span className="req">*</span></label>
+          <input
+            placeholder="Desarrolladora"
+            value={form.cargo}
+            onChange={e => setForm(f => ({ ...f, cargo: e.target.value }))}
+            required
+          />
+        </div>
+        <div className="form-field">
+          <label>Departamento</label>
+          <input
+            placeholder="TI"
+            value={form.departamento}
+            onChange={e => setForm(f => ({ ...f, departamento: e.target.value }))}
+          />
+        </div>
+        <div className="form-field">
+          <label>Fecha de contrato <span className="req">*</span></label>
+          <input
+            type="date"
+            value={form.fechaContrato}
+            onChange={e => setForm(f => ({ ...f, fechaContrato: e.target.value }))}
+            required
+          />
+        </div>
+        <div className="form-field">
+          <label>Jefe directo</label>
+          <select
+            value={form.managerId}
+            onChange={e => setForm(f => ({ ...f, managerId: e.target.value }))}
+          >
+            <option value="">— Sin jefe directo —</option>
+            {managerOptions.map(e => (
+              <option key={e.id} value={e.id}>
+                {e.nombre} {e.apellido} · {e.cargo}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="form-field">
+          <label>Días de vacaciones</label>
+          <input
+            type="number"
+            min="0"
+            step="0.5"
+            placeholder="0"
+            value={form.vacationBalance}
+            onChange={e => setForm(f => ({ ...f, vacationBalance: e.target.value }))}
+          />
+        </div>
+        <div className="form-field">
+          <label>Estado <span className="req">*</span></label>
+          <select
+            value={form.status}
+            onChange={e => setForm(f => ({ ...f, status: e.target.value as FormData['status'] }))}
+          >
+            <option value="active">Activo</option>
+            <option value="inactive">Inactivo</option>
+            <option value="on_leave">Con permiso</option>
+          </select>
+        </div>
+      </div>
+
+      <p className="form-section-label">Datos bancarios y previsión</p>
+      <div className="form-grid">
+        <div className="form-field">
+          <label>Banco</label>
+          <input
+            placeholder="Banco Estado"
+            value={form.banco}
+            onChange={e => setForm(f => ({ ...f, banco: e.target.value }))}
+          />
+        </div>
+        <div className="form-field">
+          <label>Tipo de cuenta</label>
+          <select
+            value={form.tipoCuenta}
+            onChange={e => setForm(f => ({ ...f, tipoCuenta: e.target.value }))}
+          >
+            <option value="">Seleccionar…</option>
+            <option value="cuenta_corriente">Cuenta corriente</option>
+            <option value="cuenta_vista">Cuenta vista</option>
+            <option value="cuenta_ahorro">Cuenta de ahorro</option>
+            <option value="chequera_electronica">Chequera electrónica</option>
+          </select>
+        </div>
+        <div className="form-field">
+          <label>Número de cuenta</label>
+          <input
+            placeholder="00000000"
+            value={form.numeroCuenta}
+            onChange={e => setForm(f => ({ ...f, numeroCuenta: e.target.value }))}
+          />
+        </div>
+        <div className="form-field">
+          <label>AFP</label>
+          <input
+            placeholder="Capital"
+            value={form.afp}
+            onChange={e => setForm(f => ({ ...f, afp: e.target.value }))}
+          />
+        </div>
+        <div className="form-field">
+          <label>Isapre / Fonasa</label>
+          <input
+            placeholder="Fonasa"
+            value={form.isapre}
+            onChange={e => setForm(f => ({ ...f, isapre: e.target.value }))}
+          />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -212,7 +397,7 @@ export default function Empleados() {
     setFormError('');
     setFormLoading(true);
     try {
-      const body: Record<string, unknown> = { ...buildBody(), createUser: form.createUser };
+      const body: Record<string, unknown> = { ...buildBody(), createUser: form.createUser, role: form.role };
       if (form.createUser && form.password) body.password = form.password;
 
       const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/employees`, {
@@ -331,174 +516,7 @@ export default function Empleados() {
 
   const dptos = [...new Set(employees.map(e => e.departamento).filter(Boolean))] as string[];
 
-  // ── Shared form fields ──────────────────────────────────────────────────────
-
   const isEdit = modalMode === 'edit';
-
-  function FormFields() {
-    return (
-      <>
-        <p className="form-section-label">Datos personales</p>
-        <div className="form-grid">
-          <div className="form-field">
-            <label>RUT <span className="req">*</span></label>
-            <input
-              placeholder="12.345.678-9"
-              value={form.rut}
-              onChange={e => setForm(f => ({ ...f, rut: e.target.value }))}
-              required
-              disabled={isEdit}
-            />
-          </div>
-          <div className="form-field">
-            <label>Nombre <span className="req">*</span></label>
-            <input
-              placeholder="Ana"
-              value={form.nombre}
-              onChange={e => setForm(f => ({ ...f, nombre: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="form-field">
-            <label>Apellido <span className="req">*</span></label>
-            <input
-              placeholder="García"
-              value={form.apellido}
-              onChange={e => setForm(f => ({ ...f, apellido: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="form-field">
-            <label>Email <span className="req">*</span></label>
-            <input
-              type="email"
-              placeholder="ana@empresa.cl"
-              value={form.email}
-              onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="form-field">
-            <label>Teléfono</label>
-            <input
-              placeholder="+56 9 1234 5678"
-              value={form.telefono}
-              onChange={e => setForm(f => ({ ...f, telefono: e.target.value }))}
-            />
-          </div>
-        </div>
-
-        <p className="form-section-label">Datos laborales</p>
-        <div className="form-grid">
-          <div className="form-field">
-            <label>Cargo <span className="req">*</span></label>
-            <input
-              placeholder="Desarrolladora"
-              value={form.cargo}
-              onChange={e => setForm(f => ({ ...f, cargo: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="form-field">
-            <label>Departamento</label>
-            <input
-              placeholder="TI"
-              value={form.departamento}
-              onChange={e => setForm(f => ({ ...f, departamento: e.target.value }))}
-            />
-          </div>
-          <div className="form-field">
-            <label>Fecha de contrato <span className="req">*</span></label>
-            <input
-              type="date"
-              value={form.fechaContrato}
-              onChange={e => setForm(f => ({ ...f, fechaContrato: e.target.value }))}
-              required
-            />
-          </div>
-          <div className="form-field">
-            <label>ID del jefe directo</label>
-            <input
-              placeholder="UUID del manager (opcional)"
-              value={form.managerId}
-              onChange={e => setForm(f => ({ ...f, managerId: e.target.value }))}
-            />
-          </div>
-          <div className="form-field">
-            <label>Días de vacaciones</label>
-            <input
-              type="number"
-              min="0"
-              step="0.5"
-              placeholder="0"
-              value={form.vacationBalance}
-              onChange={e => setForm(f => ({ ...f, vacationBalance: e.target.value }))}
-            />
-          </div>
-          <div className="form-field">
-            <label>Estado <span className="req">*</span></label>
-            <select
-              value={form.status}
-              onChange={e => setForm(f => ({ ...f, status: e.target.value as FormData['status'] }))}
-            >
-              <option value="active">Activo</option>
-              <option value="inactive">Inactivo</option>
-              <option value="on_leave">Con permiso</option>
-            </select>
-          </div>
-        </div>
-
-        <p className="form-section-label">Datos bancarios y previsión</p>
-        <div className="form-grid">
-          <div className="form-field">
-            <label>Banco</label>
-            <input
-              placeholder="Banco Estado"
-              value={form.banco}
-              onChange={e => setForm(f => ({ ...f, banco: e.target.value }))}
-            />
-          </div>
-          <div className="form-field">
-            <label>Tipo de cuenta</label>
-            <select
-              value={form.tipoCuenta}
-              onChange={e => setForm(f => ({ ...f, tipoCuenta: e.target.value }))}
-            >
-              <option value="">Seleccionar…</option>
-              <option value="cuenta_corriente">Cuenta corriente</option>
-              <option value="cuenta_vista">Cuenta vista</option>
-              <option value="cuenta_ahorro">Cuenta de ahorro</option>
-              <option value="chequera_electronica">Chequera electrónica</option>
-            </select>
-          </div>
-          <div className="form-field">
-            <label>Número de cuenta</label>
-            <input
-              placeholder="00000000"
-              value={form.numeroCuenta}
-              onChange={e => setForm(f => ({ ...f, numeroCuenta: e.target.value }))}
-            />
-          </div>
-          <div className="form-field">
-            <label>AFP</label>
-            <input
-              placeholder="Capital"
-              value={form.afp}
-              onChange={e => setForm(f => ({ ...f, afp: e.target.value }))}
-            />
-          </div>
-          <div className="form-field">
-            <label>Isapre / Fonasa</label>
-            <input
-              placeholder="Fonasa"
-              value={form.isapre}
-              onChange={e => setForm(f => ({ ...f, isapre: e.target.value }))}
-            />
-          </div>
-        </div>
-      </>
-    );
-  }
 
   // ── Render ──────────────────────────────────────────────────────────────────
 
@@ -677,11 +695,21 @@ export default function Empleados() {
 
             <form className="modal-body" onSubmit={isEdit ? handleEdit : handleCreate} noValidate>
 
-              <FormFields />
+              <FormFields form={form} setForm={setForm} isEdit={isEdit} employees={employees} editingId={editingId} />
 
               {!isEdit && (
                 <>
                   <div className="form-divider" />
+                  <div className="form-field" style={{ marginBottom: '0.75rem' }}>
+                    <label>Rol en el portal</label>
+                    <select
+                      value={form.role}
+                      onChange={e => setForm(f => ({ ...f, role: e.target.value as FormData['role'] }))}
+                    >
+                      <option value="employee">Empleado</option>
+                      <option value="manager">Manager (jefe de equipo)</option>
+                    </select>
+                  </div>
                   <label className="toggle-row">
                     <input
                       type="checkbox"

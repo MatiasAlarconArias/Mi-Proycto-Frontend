@@ -430,6 +430,50 @@
 
 .org-row-actions { margin-top: 5px; display: flex; justify-content: center; }
 
+/* ── Org picker (reasignar) ── */
+.org-picker {
+  margin-top: 6px;
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  z-index: 10;
+  position: relative;
+}
+
+.org-picker select {
+  font-size: 0.78rem;
+  padding: 5px 8px;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  background: var(--gray-50);
+  color: var(--black);
+  width: 100%;
+}
+
+.org-picker-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.org-picker-error {
+  font-size: 0.72rem;
+  color: var(--red, #dc2626);
+  margin: 0;
+}
+
+.btn-xs {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 5px;
+}
+
 .org-hint {
   font-size: 0.73rem;
   color: var(--gray-400);

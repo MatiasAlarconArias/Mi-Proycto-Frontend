@@ -34,9 +34,16 @@ export default function FormLogin() {
         return;
       }
 
-      const storage = remember ? localStorage : sessionStorage;
       const token = data.data?.token ?? data.token;
       const user  = data.data?.user  ?? data.user;
+
+      // Limpiar ambos storages antes de guardar para evitar conflictos con sesiones anteriores
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      sessionStorage.removeItem("token");
+      sessionStorage.removeItem("user");
+
+      const storage = remember ? localStorage : sessionStorage;
       storage.setItem("token", token);
       if (user) storage.setItem("user", JSON.stringify(user));
 
