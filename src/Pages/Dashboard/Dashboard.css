@@ -603,7 +603,8 @@
 }
 
 .form-field input,
-.form-field select {
+.form-field select,
+.form-field textarea {
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--gray-200);
   border-radius: 7px;
@@ -613,10 +614,14 @@
   background: var(--gray-50);
   outline: none;
   transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+  width: 100%;
 }
-.form-field input::placeholder { color: var(--gray-400); }
+.form-field textarea { resize: vertical; min-height: 72px; }
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: var(--gray-400); }
 .form-field input:focus,
-.form-field select:focus {
+.form-field select:focus,
+.form-field textarea:focus {
   border-color: var(--orange);
   background: #fff;
   box-shadow: 0 0 0 3px rgba(242, 99, 34, 0.08);

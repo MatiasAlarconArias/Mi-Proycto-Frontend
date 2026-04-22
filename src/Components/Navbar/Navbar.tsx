@@ -2,27 +2,77 @@ import { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
+// ── Types ─────────────────────────────────────────────────────────────────────
+
 interface NavItem {
-  to: string;
-  label: string;
-  badge?: number;
+  to:      string;
+  label:   string;
+  badge?:  number;
 }
 
-const BASE_RRHH_NAV: NavItem[] = [
-  { to: '/dashboard/empleados',    label: 'Empleados'    },
-  { to: '/dashboard/organigrama',  label: 'Organigrama'  },
-  { to: '/dashboard/feriados',     label: 'Feriados'     },
-  { to: '/dashboard/aprobaciones', label: 'Aprobaciones' },
-  { to: '/dashboard/plantillas',   label: 'Certificados' },
-  { to: '/dashboard/audittrail',   label: 'Audit Trail'  },
-  { to: '/dashboard/onboarding',   label: 'Onboarding'   },
+interface NavSection {
+  heading?: string;
+  items:    NavItem[];
+}
+
+// ── Navigation definitions ────────────────────────────────────────────────────
+
+const RRHH_SECTIONS: NavSection[] = [
+  {
+    items: [
+      { to: '/dashboard/empleados',    label: 'Empleados'    },
+      { to: '/dashboard/organigrama',  label: 'Organigrama'  },
+      { to: '/dashboard/feriados',     label: 'Feriados'     },
+      { to: '/dashboard/aprobaciones', label: 'Aprobaciones' },
+      { to: '/dashboard/plantillas',   label: 'Certificados' },
+      { to: '/dashboard/audittrail',   label: 'Audit Trail'  },
+      { to: '/dashboard/onboarding',   label: 'Onboarding'   },
+    ],
+  },
 ];
 
-const NAV_BY_ROLE: Record<string, NavItem[]> = {
-  admin_rrhh: BASE_RRHH_NAV,
-  // manager:   MANAGER_NAV,
-  // employee:  EMPLOYEE_NAV,
-  // superadmin: SUPERADMIN_NAV,
+const EMPLOYEE_SECTIONS: NavSection[] = [
+  {
+    items: [
+      { to: '/dashboard/mi-perfil',          label: 'Mi Perfil'      },
+      { to: '/dashboard/mis-vacaciones',     label: 'Mis Vacaciones' },
+      { to: '/dashboard/mis-permisos',       label: 'Mis Permisos'   },
+      { to: '/dashboard/mis-certificados',   label: 'Certificados'   },
+      { to: '/dashboard/mis-datos',          label: 'Mis Datos'      },
+      { to: '/dashboard/mi-onboarding',      label: 'Mi Onboarding'  },
+      { to: '/dashboard/calendario-equipo',  label: 'Calendario'     },
+    ],
+  },
+];
+
+const MANAGER_SECTIONS: NavSection[] = [
+  {
+    heading: 'Mi equipo',
+    items: [
+      { to: '/dashboard/aprobaciones',      label: 'Aprobaciones'  },
+      { to: '/dashboard/ausencias-equipo',  label: 'Ausencias'     },
+      { to: '/dashboard/onboarding-equipo', label: 'Onboarding'    },
+    ],
+  },
+  {
+    heading: 'Mi perfil',
+    items: [
+      { to: '/dashboard/mi-perfil',         label: 'Mi Perfil'      },
+      { to: '/dashboard/mis-vacaciones',    label: 'Mis Vacaciones' },
+      { to: '/dashboard/mis-permisos',      label: 'Mis Permisos'   },
+      { to: '/dashboard/mis-certificados',  label: 'Certificados'   },
+      { to: '/dashboard/mis-datos',         label: 'Mis Datos'      },
+      { to: '/dashboard/mi-onboarding',     label: 'Mi Onboarding'  },
+      { to: '/dashboard/calendario-equipo', label: 'Calendario'     },
+    ],
+  },
+];
+
+const SECTIONS_BY_ROLE: Record<string, NavSection[]> = {
+  admin_rrhh: RRHH_SECTIONS,
+  superadmin: RRHH_SECTIONS,
+  manager:    MANAGER_SECTIONS,
+  employee:   EMPLOYEE_SECTIONS,
 };
 
 const ROLE_LABEL: Record<string, string> = {
@@ -32,16 +82,20 @@ const ROLE_LABEL: Record<string, string> = {
   superadmin: 'Superadmin',
 };
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
 function getToken() {
   return localStorage.getItem('token') ?? sessionStorage.getItem('token') ?? '';
 }
 
+// ── Component ─────────────────────────────────────────────────────────────────
+
 export default function Navbar() {
   const navigate = useNavigate();
-  const [userEmail,      setUserEmail]      = useState('');
-  const [userRole,       setUserRole]       = useState('');
-  const [nav,            setNav]            = useState<NavItem[]>([]);
-  const [pendingCount,   setPendingCount]   = useState<number | null>(null);
+  const [userEmail,    setUserEmail]    = useState('');
+  const [userRole,     setUserRole]     = useState('');
+  const [sections,     setSections]     = useState<NavSection[]>([]);
+  const [pendingCount, setPendingCount] = useState<number | null>(null);
 
   useEffect(() => {
     const raw = localStorage.getItem('user') ?? sessionStorage.getItem('user');
@@ -50,7 +104,7 @@ export default function Navbar() {
       const u = JSON.parse(raw);
       setUserEmail(u.email ?? '');
       setUserRole(u.role ?? '');
-      setNav(NAV_BY_ROLE[u.role] ?? []);
+      setSections(SECTIONS_BY_ROLE[u.role] ?? []);
     } catch { /* ignore */ }
   }, []);
 
@@ -66,7 +120,7 @@ export default function Navbar() {
         const count = (data.data ?? []).length;
         setPendingCount(count > 0 ? count : null);
       })
-      .catch(() => { /* silencioso — el badge simplemente no aparece */ });
+      .catch(() => { /* silencioso */ });
   }, [userRole]);
 
   function handleLogout() {
@@ -87,18 +141,35 @@ export default function Navbar() {
         </div>
 
         <nav className="sidebar-nav">
-          {nav.map(item => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => `sidebar-nav-item${isActive ? ' active' : ''}`}
-            >
-              <span className="sidebar-nav-label">{item.label}</span>
-              {item.to === '/dashboard/aprobaciones' && pendingCount != null
-                ? <span className="sidebar-nav-badge">{pendingCount}</span>
-                : item.badge != null && <span className="sidebar-nav-badge">{item.badge}</span>
-              }
-            </NavLink>
+          {sections.map((section, si) => (
+            <div key={si}>
+              {section.heading && (
+                <div style={{
+                  fontSize: '0.62rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(255,255,255,0.35)',
+                  padding: '0.75rem 0.85rem 0.3rem',
+                  marginTop: si > 0 ? '0.5rem' : 0,
+                }}>
+                  {section.heading}
+                </div>
+              )}
+              {section.items.map(item => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) => `sidebar-nav-item${isActive ? ' active' : ''}`}
+                >
+                  <span className="sidebar-nav-label">{item.label}</span>
+                  {item.to === '/dashboard/aprobaciones' && pendingCount != null
+                    ? <span className="sidebar-nav-badge">{pendingCount}</span>
+                    : item.badge != null && <span className="sidebar-nav-badge">{item.badge}</span>
+                  }
+                </NavLink>
+              ))}
+            </div>
           ))}
         </nav>
       </div>

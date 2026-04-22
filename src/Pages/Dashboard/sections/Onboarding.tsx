@@ -12,6 +12,14 @@ interface Checklist {
   updated_at: string;
 }
 
+interface Employee {
+  id:       string;
+  nombre:   string;
+  apellido: string;
+  cargo:    string;
+  rut:      string;
+}
+
 interface Task {
   id:                 string;
   checklist_id:       string;
@@ -69,6 +77,15 @@ export default function Onboarding() {
   // Confirmar eliminar tarea
   const [deletingTaskId, setDeletingTaskId] = useState<string | null>(null);
   const [deletingTask,   setDeletingTask]   = useState(false);
+
+  // Modal: asignar checklist a empleado
+  const [assignCl,       setAssignCl]       = useState<Checklist | null>(null);
+  const [employees,      setEmployees]      = useState<Employee[]>([]);
+  const [empLoading,     setEmpLoading]     = useState(false);
+  const [assignEmpId,    setAssignEmpId]    = useState('');
+  const [assigning,      setAssigning]      = useState(false);
+  const [assignError,    setAssignError]    = useState('');
+  const [assignOk,       setAssignOk]       = useState('');
 
   useEffect(() => { fetchChecklists(); }, []);
 
@@ -241,6 +258,57 @@ export default function Onboarding() {
     setTaskError('');
   }
 
+  // ── Asignar checklist a empleado ──────────────────────────────────────────
+
+  async function openAssign(cl: Checklist) {
+    setAssignCl(cl);
+    setAssignEmpId('');
+    setAssignError('');
+    setAssignOk('');
+    setEmpLoading(true);
+    try {
+      const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/employees?status=active`, { headers: authHeaders() });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? 'Error al cargar empleados.');
+      setEmployees(data.data ?? []);
+    } catch (e: unknown) {
+      setAssignError(e instanceof Error ? e.message : 'Error al cargar empleados.');
+    } finally {
+      setEmpLoading(false);
+    }
+  }
+
+  function closeAssign() {
+    setAssignCl(null);
+    setEmployees([]);
+    setAssignEmpId('');
+    setAssignError('');
+    setAssignOk('');
+  }
+
+  async function handleAssign() {
+    if (!assignCl || !assignEmpId) { setAssignError('Debes seleccionar un empleado.'); return; }
+    setAssigning(true);
+    setAssignError('');
+    setAssignOk('');
+    try {
+      const res  = await fetch(`${API}/start`, {
+        method:  'POST',
+        headers: authHeaders(),
+        body:    JSON.stringify({ employeeId: assignEmpId, checklistId: assignCl.id }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? 'Error al asignar onboarding.');
+      const emp = employees.find(e => e.id === assignEmpId);
+      setAssignOk(`Onboarding asignado correctamente a ${emp?.nombre ?? ''} ${emp?.apellido ?? ''}.`);
+      setAssignEmpId('');
+    } catch (e: unknown) {
+      setAssignError(e instanceof Error ? e.message : 'Error al asignar.');
+    } finally {
+      setAssigning(false);
+    }
+  }
+
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
@@ -276,6 +344,9 @@ export default function Onboarding() {
                 <button className="btn-ghost" onClick={() => openTaskPanel(cl)}>
                   Editar tareas
                 </button>
+                <button className="btn-outline" style={{ fontSize: '0.78rem' }} onClick={() => openAssign(cl)}>
+                  Asignar a empleado
+                </button>
                 <button
                   className="btn-ghost"
                   disabled={toggling === cl.id}
@@ -286,6 +357,51 @@ export default function Onboarding() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* ── Modal: asignar a empleado ── */}
+      {assignCl && (
+        <div className="modal-overlay" onClick={closeAssign}>
+          <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 440 }}>
+            <div className="modal-header">
+              <div>
+                <div className="modal-title">Asignar onboarding</div>
+                <div className="modal-subtitle">{assignCl.cargo} — {assignCl.name}</div>
+              </div>
+              <button className="modal-close" onClick={closeAssign}>✕</button>
+            </div>
+
+            <div className="modal-body">
+              {empLoading ? (
+                <p className="loading-state" style={{ padding: '0.5rem 0' }}>Cargando empleados…</p>
+              ) : (
+                <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
+                  <div className="form-field">
+                    <label>Empleado *</label>
+                    <select value={assignEmpId} onChange={e => setAssignEmpId(e.target.value)}>
+                      <option value="">— Seleccionar empleado —</option>
+                      {employees.map(emp => (
+                        <option key={emp.id} value={emp.id}>
+                          {emp.nombre} {emp.apellido} · {emp.cargo} ({emp.rut})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              )}
+
+              {assignError && <p className="form-error" style={{ marginTop: 0 }}>{assignError}</p>}
+              {assignOk    && <p style={{ fontSize: '0.82rem', color: '#16a34a', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '7px', padding: '0.55rem 0.85rem', marginTop: 0 }}>{assignOk}</p>}
+
+              <div className="modal-footer" style={{ paddingLeft: 0, paddingRight: 0 }}>
+                <button className="btn-outline" onClick={closeAssign}>Cerrar</button>
+                <button className="btn-primary" onClick={handleAssign} disabled={assigning || empLoading}>
+                  {assigning ? 'Asignando…' : 'Asignar'}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
