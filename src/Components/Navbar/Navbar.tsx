@@ -26,7 +26,6 @@ const RRHH_SECTIONS: NavSection[] = [
       { to: '/dashboard/aprobaciones', label: 'Aprobaciones' },
       { to: '/dashboard/plantillas',   label: 'Certificados' },
       { to: '/dashboard/audittrail',   label: 'Audit Trail'  },
-      { to: '/dashboard/onboarding',   label: 'Onboarding'   },
     ],
   },
 ];
@@ -39,7 +38,6 @@ const EMPLOYEE_SECTIONS: NavSection[] = [
       { to: '/dashboard/mis-permisos',       label: 'Mis Permisos'   },
       { to: '/dashboard/mis-certificados',   label: 'Certificados'   },
       { to: '/dashboard/mis-datos',          label: 'Mis Datos'      },
-      { to: '/dashboard/mi-onboarding',      label: 'Mi Onboarding'  },
       { to: '/dashboard/calendario-equipo',  label: 'Calendario'     },
     ],
   },
@@ -51,7 +49,6 @@ const MANAGER_SECTIONS: NavSection[] = [
     items: [
       { to: '/dashboard/aprobaciones',      label: 'Aprobaciones'  },
       { to: '/dashboard/ausencias-equipo',  label: 'Ausencias'     },
-      { to: '/dashboard/onboarding-equipo', label: 'Onboarding'    },
     ],
   },
   {
@@ -62,7 +59,6 @@ const MANAGER_SECTIONS: NavSection[] = [
       { to: '/dashboard/mis-permisos',      label: 'Mis Permisos'   },
       { to: '/dashboard/mis-certificados',  label: 'Certificados'   },
       { to: '/dashboard/mis-datos',         label: 'Mis Datos'      },
-      { to: '/dashboard/mi-onboarding',     label: 'Mi Onboarding'  },
       { to: '/dashboard/calendario-equipo', label: 'Calendario'     },
     ],
   },

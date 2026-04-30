@@ -10,11 +10,9 @@ import Feriados     from './Pages/Dashboard/sections/Feriados';
 import Aprobaciones from './Pages/Dashboard/sections/Aprobaciones';
 import Plantillas   from './Pages/Dashboard/sections/Plantillas';
 import AuditTrail   from './Pages/Dashboard/sections/AuditTrail';
-import Onboarding   from './Pages/Dashboard/sections/Onboarding';
 
 // Manager sections
 import AusenciasEquipo  from './Pages/Dashboard/sections/manager/AusenciasEquipo';
-import OnboardingEquipo from './Pages/Dashboard/sections/manager/OnboardingEquipo';
 
 // Employee self-service sections
 import MiPerfil         from './Pages/Dashboard/sections/employee/MiPerfil';
@@ -22,7 +20,6 @@ import MisVacaciones    from './Pages/Dashboard/sections/employee/MisVacaciones'
 import MisPermisos      from './Pages/Dashboard/sections/employee/MisPermisos';
 import MisCertificados  from './Pages/Dashboard/sections/employee/MisCertificados';
 import MisDatos         from './Pages/Dashboard/sections/employee/MisDatos';
-import MiOnboarding     from './Pages/Dashboard/sections/employee/MiOnboarding';
 import CalendarioEquipo from './Pages/Dashboard/sections/employee/CalendarioEquipo';
 
 function getToken() {
@@ -69,10 +66,8 @@ export default function App() {
           <Route path="feriados"     element={<Feriados />}     />
           <Route path="aprobaciones"      element={<Aprobaciones />}     />
           <Route path="ausencias-equipo"  element={<AusenciasEquipo />}  />
-          <Route path="onboarding-equipo" element={<OnboardingEquipo />} />
           <Route path="plantillas"        element={<Plantillas />}       />
           <Route path="audittrail"   element={<AuditTrail />}   />
-          <Route path="onboarding"   element={<Onboarding />}   />
 
           {/* Employee self-service */}
           <Route path="mi-perfil"         element={<MiPerfil />}         />
@@ -80,7 +75,6 @@ export default function App() {
           <Route path="mis-permisos"      element={<MisPermisos />}      />
           <Route path="mis-certificados"  element={<MisCertificados />}  />
           <Route path="mis-datos"         element={<MisDatos />}         />
-          <Route path="mi-onboarding"     element={<MiOnboarding />}     />
           <Route path="calendario-equipo" element={<CalendarioEquipo />} />
         </Route>
       </Routes>

@@ -151,7 +151,6 @@ export default function MiPerfil() {
           <QuickLink label="Solicitar permiso especial" onClick={() => navigate('/dashboard/mis-permisos')} />
           <QuickLink label="Descargar certificado" onClick={() => navigate('/dashboard/mis-certificados')} />
           <QuickLink label="Ver calendario del equipo" onClick={() => navigate('/dashboard/calendario-equipo')} />
-          <QuickLink label="Mi onboarding" onClick={() => navigate('/dashboard/mi-onboarding')} />
           <QuickLink label="Actualizar mis datos" onClick={() => navigate('/dashboard/mis-datos')} />
         </div>
       </SectionCard>
