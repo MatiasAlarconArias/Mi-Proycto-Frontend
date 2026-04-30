@@ -99,6 +99,13 @@ function getToken() {
   return localStorage.getItem('token') ?? sessionStorage.getItem('token') ?? '';
 }
 
+function getRole(): string | null {
+  try {
+    const raw = localStorage.getItem('user') ?? sessionStorage.getItem('user');
+    return raw ? JSON.parse(raw).role : null;
+  } catch { return null; }
+}
+
 function authHeaders() {
   return {
     'Content-Type': 'application/json',
@@ -332,7 +339,7 @@ export default function Empleados() {
   // Filters
   const [search, setSearch] = useState('');
   const [dpto,   setDpto]   = useState('');
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState('active');
 
   // Create / Edit modal
   const [modalMode,   setModalMode]   = useState<'create' | 'edit' | null>(null);
@@ -344,9 +351,8 @@ export default function Empleados() {
   // View modal
   const [viewEmp, setViewEmp] = useState<Employee | null>(null);
 
-  // Per-row deactivate / delete
+  // Per-row deactivate
   const [deactivating, setDeactivating] = useState<string | null>(null);
-  const [deleting,     setDeleting]     = useState<string | null>(null);
 
   useEffect(() => { fetchEmployees(); }, []);
 
@@ -356,10 +362,19 @@ export default function Empleados() {
     setLoading(true);
     setFetchError('');
     try {
-      const res  = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/employees`,
-        { headers: { Authorization: `Bearer ${getToken()}` } }
-      );
+      const base = `${import.meta.env.VITE_API_URL}/api/employees`;
+      let url: string;
+
+      if (getRole() === 'manager') {
+        const meRes  = await fetch(`${base}/me`, { headers: { Authorization: `Bearer ${getToken()}` } });
+        const meData = await meRes.json();
+        if (!meRes.ok) throw new Error(meData.error ?? 'Error al cargar datos.');
+        url = `${base}/${meData.data.id}/subordinates`;
+      } else {
+        url = base;
+      }
+
+      const res  = await fetch(url, { headers: { Authorization: `Bearer ${getToken()}` } });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Error al cargar empleados.');
       setEmployees(data.data ?? []);
@@ -439,29 +454,6 @@ export default function Empleados() {
       setFormError(e instanceof Error ? e.message : 'Error al actualizar empleado.');
     } finally {
       setFormLoading(false);
-    }
-  }
-
-  async function handleDelete(id: string) {
-    if (!window.confirm('¿Eliminar este empleado de forma permanente? Esta acción no puede deshacerse.')) return;
-    setDeleting(id);
-    try {
-      const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/employees/${id}`, {
-        method:  'DELETE',
-        headers: { Authorization: `Bearer ${getToken()}` },
-      });
-      if (!res.ok) {
-        const text = await res.text();
-        let msg = 'Error al eliminar empleado.';
-        try { msg = JSON.parse(text).error ?? msg; } catch { /* respuesta no es JSON */ }
-        throw new Error(msg);
-      }
-      setEmployees(prev => prev.filter(emp => emp.id !== id));
-      if (viewEmp?.id === id) setViewEmp(null);
-    } catch (e: unknown) {
-      alert(e instanceof Error ? e.message : 'Error al eliminar empleado.');
-    } finally {
-      setDeleting(null);
     }
   }
 
@@ -606,13 +598,6 @@ export default function Empleados() {
                           {deactivating === emp.id ? 'Procesando…' : 'Dar de baja'}
                         </button>
                       )}
-                      <button
-                        className="btn-ghost btn-ghost-danger"
-                        disabled={deleting === emp.id}
-                        onClick={() => handleDelete(emp.id)}
-                      >
-                        {deleting === emp.id ? 'Eliminando…' : 'Eliminar'}
-                      </button>
                     </div>
                   </td>
                 </tr>
