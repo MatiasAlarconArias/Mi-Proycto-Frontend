@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { PageHeader, Badge, EmptyState } from '../../../Components/UI';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -56,7 +56,7 @@ export default function Feriados() {
 
   // ── Data fetching ──────────────────────────────────────────────────────────
 
-  const fetchHolidays = async () => {
+  const fetchHolidays = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
@@ -64,14 +64,14 @@ export default function Feriados() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? 'Error al cargar feriados.');
       setHolidays(json.data);
-    } catch (e: any) {
-      setError(e.message);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Error de conexión.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [year]);
 
-  useEffect(() => { fetchHolidays(); }, [year]);
+  useEffect(() => { void fetchHolidays(); }, [fetchHolidays]);
 
   // ── Modal helpers ──────────────────────────────────────────────────────────
 
@@ -118,9 +118,9 @@ export default function Feriados() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? 'Error al guardar feriado.');
       closeModal();
-      fetchHolidays();
-    } catch (e: any) {
-      setFormError(e.message);
+      await fetchHolidays();
+    } catch (e) {
+      setFormError(e instanceof Error ? e.message : 'Error de conexión.');
     } finally {
       setSaving(false);
     }
@@ -136,9 +136,9 @@ export default function Feriados() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? 'Error al eliminar feriado.');
       setDeletingId(null);
-      fetchHolidays();
-    } catch (e: any) {
-      setError(e.message);
+      await fetchHolidays();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Error de conexión.');
       setDeletingId(null);
     } finally {
       setDeleting(false);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { PageHeader } from '../../../../Components/UI';
 
 interface Absence {
@@ -82,15 +82,7 @@ export default function CalendarioEquipo() {
   const [year,  setYear]  = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth());
 
-  useEffect(() => { loadEmployee(); }, []);
-
-  useEffect(() => {
-    if (emp !== null) {
-      loadAll();
-    }
-  }, [emp, year, month]);
-
-  async function loadEmployee() {
+  const loadEmployee = useCallback(async () => {
     try {
       const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/employees/me`, {
         headers: { Authorization: `Bearer ${getToken()}` },
@@ -102,9 +94,11 @@ export default function CalendarioEquipo() {
       setError(e instanceof Error ? e.message : 'Error de conexión.');
       setLoading(false);
     }
-  }
+  }, []);
 
-  async function loadAll() {
+  useEffect(() => { void loadEmployee(); }, [loadEmployee]);
+
+  const loadAll = useCallback(async () => {
     setLoading(true);
     setError('');
     const firstDay = `${year}-${String(month + 1).padStart(2, '0')}-01`;
@@ -148,7 +142,13 @@ export default function CalendarioEquipo() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [emp?.manager_id, month, year]);
+
+  useEffect(() => {
+    if (emp !== null) {
+      void loadAll();
+    }
+  }, [emp, loadAll]);
 
   function prevMonth() {
     if (month === 0) { setMonth(11); setYear(y => y - 1); }

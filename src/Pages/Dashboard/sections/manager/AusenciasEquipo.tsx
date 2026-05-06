@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { PageHeader, Badge, EmptyState } from '../../../../Components/UI';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -49,13 +49,6 @@ const STATUS_LABEL: Record<string, string> = {
   cancelled: 'Cancelada',
 };
 
-const STATUS_COLOR: Record<string, string> = {
-  approved:  '#16a34a',
-  pending:   '#d97706',
-  rejected:  '#dc2626',
-  cancelled: '#9ca3af',
-};
-
 const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DOW    = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 
@@ -92,10 +85,7 @@ export default function AusenciasEquipo() {
   const [empFilter,    setEmpFilter]    = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('');
 
-  useEffect(() => { loadMyProfile(); }, []);
-  useEffect(() => { if (myId) loadData(); }, [myId, year, month]);
-
-  async function loadMyProfile() {
+  const loadMyProfile = useCallback(async () => {
     try {
       const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/employees/me`, {
         headers: { Authorization: `Bearer ${getToken()}` },
@@ -107,9 +97,9 @@ export default function AusenciasEquipo() {
       setError(e instanceof Error ? e.message : 'Error de conexión.');
       setLoading(false);
     }
-  }
+  }, []);
 
-  async function loadData() {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError('');
     const firstDay = `${year}-${String(month + 1).padStart(2, '0')}-01`;
@@ -137,7 +127,10 @@ export default function AusenciasEquipo() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [month, myId, year]);
+
+  useEffect(() => { void loadMyProfile(); }, [loadMyProfile]);
+  useEffect(() => { if (myId) void loadData(); }, [loadData, myId]);
 
   function prevMonth() {
     if (month === 0) { setMonth(11); setYear(y => y - 1); }
