@@ -17,30 +17,7 @@ interface LeaveRequest {
   created_at:        string;
 }
 
-interface DataChangeRequest {
-  id:              string;
-  nombre:          string;
-  apellido:        string;
-  cargo:           string;
-  departamento?:   string;
-  pending_changes: {
-    banco?:        string;
-    tipoCuenta?:   string;
-    numeroCuenta?: string;
-    afp?:          string;
-    isapre?:       string;
-  };
-}
-
-type MainTab    = 'leave' | 'data-changes';
 type LeaveTab   = 'pending' | 'approved' | 'rejected';
-
-function getRole() {
-  try {
-    const raw = localStorage.getItem('user') ?? sessionStorage.getItem('user');
-    return raw ? JSON.parse(raw).role : null;
-  } catch { return null; }
-}
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -71,8 +48,6 @@ function fmtDate(d: string) {
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function Aprobaciones() {
-  const isManager = getRole() === 'manager';
-  const [mainTab,    setMainTab]    = useState<MainTab>('leave');
   const [leaveTab,   setLeaveTab]   = useState<LeaveTab>('pending');
   const [typeFilter, setTypeFilter] = useState('');
 
@@ -86,15 +61,7 @@ export default function Aprobaciones() {
   const [rejectReason, setRejectReason] = useState('');
   const [rejectError,  setRejectError]  = useState('');
 
-  // Data change requests
-  const [dataChanges,   setDataChanges]   = useState<DataChangeRequest[]>([]);
-  const [dcLoad,        setDcLoad]        = useState(false);
-  const [dcError,       setDcError]       = useState('');
-  const [dcApproving,   setDcApproving]   = useState<string | null>(null);
-  const [dcRejecting,   setDcRejecting]   = useState<string | null>(null);
-
   useEffect(() => { fetchLeave(leaveTab); }, [leaveTab]);
-  useEffect(() => { if (mainTab === 'data-changes') fetchDataChanges(); }, [mainTab]);
 
   // ── Leave API ────────────────────────────────────────────────────────────────
 
@@ -149,64 +116,7 @@ export default function Aprobaciones() {
   function openReject(id: string) { setRejectId(id); setRejectReason(''); setRejectError(''); }
   function closeReject()          { setRejectId(null); setRejectReason(''); setRejectError(''); }
 
-  // ── Data-change API ──────────────────────────────────────────────────────────
-
-  async function fetchDataChanges() {
-    setDcLoad(true); setDcError(''); setDataChanges([]);
-    try {
-      const res  = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/employees/pending-data-changes`,
-        { headers: { Authorization: `Bearer ${getToken()}` } }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Error al cargar solicitudes.');
-      setDataChanges(data.data ?? []);
-    } catch (e: unknown) {
-      setDcError(e instanceof Error ? e.message : 'Error de conexión.');
-    } finally { setDcLoad(false); }
-  }
-
-  async function handleApproveDataChange(empId: string) {
-    setDcApproving(empId);
-    try {
-      const res  = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/employees/${empId}/approve-data-change`,
-        { method: 'PATCH', headers: authHeaders() }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Error al aprobar.');
-      setDataChanges(prev => prev.filter(r => r.id !== empId));
-    } catch (e: unknown) {
-      alert(e instanceof Error ? e.message : 'Error al aprobar cambio.');
-    } finally { setDcApproving(null); }
-  }
-
-  async function handleRejectDataChange(empId: string) {
-    setDcRejecting(empId);
-    try {
-      const res  = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/employees/${empId}/reject-data-change`,
-        { method: 'PATCH', headers: authHeaders() }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Error al rechazar.');
-      setDataChanges(prev => prev.filter(r => r.id !== empId));
-    } catch (e: unknown) {
-      alert(e instanceof Error ? e.message : 'Error al rechazar cambio.');
-    } finally { setDcRejecting(null); }
-  }
-
   // ── Styles ───────────────────────────────────────────────────────────────────
-
-  const mainTabStyle = (t: MainTab): React.CSSProperties => ({
-    padding: '0.5rem 1.1rem',
-    fontSize: '0.82rem', fontWeight: 600, fontFamily: 'inherit',
-    border: 'none', cursor: 'pointer', transition: 'all 0.15s',
-    borderRadius: '7px 7px 0 0',
-    background: mainTab === t ? '#fff' : 'transparent',
-    color: mainTab === t ? 'var(--black)' : 'var(--gray-500)',
-    borderBottom: mainTab === t ? '2px solid var(--orange)' : '2px solid transparent',
-  });
 
   const subTabStyle = (t: LeaveTab): React.CSSProperties => ({
     padding: '0.4rem 0.9rem',
@@ -225,39 +135,15 @@ export default function Aprobaciones() {
     <div className="section-content">
       <PageHeader
         title="Aprobaciones"
-        subtitle="CU-RRHH-04 · Solicitudes de permisos y cambios de datos personales"
+        subtitle="CU-RRHH-04 · Solicitudes de permisos"
         action={
-          <button className="btn-outline" onClick={() => mainTab === 'leave' ? fetchLeave(leaveTab) : fetchDataChanges()}>
+          <button className="btn-outline" onClick={() => fetchLeave(leaveTab)}>
             Actualizar
           </button>
         }
       />
 
-      {/* Pestañas principales */}
-      <div style={{ display: 'flex', borderBottom: '1px solid var(--gray-200)', marginBottom: '1.25rem' }}>
-        <button style={mainTabStyle('leave')}        onClick={() => setMainTab('leave')}>
-          Vacaciones y permisos
-        </button>
-        {!isManager && (
-          <button style={mainTabStyle('data-changes')} onClick={() => setMainTab('data-changes')}>
-            Cambios de datos
-            {dataChanges.length > 0 && (
-              <span style={{
-                marginLeft: '0.4rem', background: '#f26322', color: '#fff',
-                borderRadius: '10px', padding: '0.05rem 0.45rem',
-                fontSize: '0.65rem', fontWeight: 700,
-              }}>
-                {dataChanges.length}
-              </span>
-            )}
-          </button>
-        )}
-      </div>
-
-      {/* ── Tab: Vacaciones y permisos ── */}
-      {mainTab === 'leave' && (
-        <>
-          {/* Sub-tabs: pendientes / aprobadas / rechazadas */}
+      {/* Sub-tabs: pendientes / aprobadas / rechazadas */}
           <div style={{ display: 'flex', borderBottom: '1px solid var(--gray-100)', marginBottom: '1rem' }}>
             <button style={subTabStyle('pending')}  onClick={() => { setLeaveTab('pending');  setTypeFilter(''); closeReject(); }}>Pendientes</button>
             <button style={subTabStyle('approved')} onClick={() => { setLeaveTab('approved'); setTypeFilter(''); closeReject(); }}>Aprobadas</button>
@@ -375,59 +261,6 @@ export default function Aprobaciones() {
               ))}
             </div>
           )}
-        </>
-      )}
-
-      {/* ── Tab: Cambios de datos personales ── */}
-      {mainTab === 'data-changes' && (
-        dcLoad ? (
-          <p className="loading-state">Cargando solicitudes…</p>
-        ) : dcError ? (
-          <p className="error-state">{dcError}</p>
-        ) : dataChanges.length === 0 ? (
-          <EmptyState message="No hay solicitudes de cambio de datos pendientes." />
-        ) : (
-          <div className="approval-list">
-            {dataChanges.map(emp => {
-              const p = emp.pending_changes;
-              return (
-                <div key={emp.id} className="approval-card">
-                  <div className="approval-header">
-                    <span className="approval-employee">{emp.nombre} {emp.apellido}</span>
-                    <Badge variant="warning">Pendiente</Badge>
-                  </div>
-                  <p className="approval-type">{emp.cargo}{emp.departamento ? ` · ${emp.departamento}` : ''}</p>
-
-                  <div className="approval-diff">
-                    {p.banco        && <div className="diff-row"><span className="diff-label">Banco</span>         <span className="diff-value diff-new">{p.banco}</span></div>}
-                    {p.tipoCuenta   && <div className="diff-row"><span className="diff-label">Tipo cta.</span>    <span className="diff-value diff-new">{p.tipoCuenta}</span></div>}
-                    {p.numeroCuenta && <div className="diff-row"><span className="diff-label">N° cuenta</span>    <span className="diff-value diff-new">{p.numeroCuenta}</span></div>}
-                    {p.afp          && <div className="diff-row"><span className="diff-label">AFP</span>          <span className="diff-value diff-new">{p.afp}</span></div>}
-                    {p.isapre       && <div className="diff-row"><span className="diff-label">Isapre</span>       <span className="diff-value diff-new">{p.isapre}</span></div>}
-                  </div>
-
-                  <div className="approval-actions">
-                    <button
-                      className="btn-success"
-                      onClick={() => handleApproveDataChange(emp.id)}
-                      disabled={dcApproving === emp.id || dcRejecting === emp.id}
-                    >
-                      {dcApproving === emp.id ? 'Aprobando…' : 'Aprobar cambio'}
-                    </button>
-                    <button
-                      className="btn-outline-danger"
-                      onClick={() => handleRejectDataChange(emp.id)}
-                      disabled={dcApproving === emp.id || dcRejecting === emp.id}
-                    >
-                      {dcRejecting === emp.id ? 'Rechazando…' : 'Rechazar cambio'}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )
-      )}
     </div>
   );
 }

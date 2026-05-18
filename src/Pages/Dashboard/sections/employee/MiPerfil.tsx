@@ -13,11 +13,6 @@ interface Employee {
   fecha_contrato: string;
   vacation_balance: number;
   status: 'active' | 'inactive' | 'on_leave';
-  banco?: string;
-  tipo_cuenta?: string;
-  numero_cuenta?: string;
-  afp?: string;
-  isapre?: string;
 }
 
 function getToken() {

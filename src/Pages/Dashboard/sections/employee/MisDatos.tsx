@@ -11,18 +11,6 @@ interface Employee {
   departamento: string;
   fecha_contrato: string;
   vacation_balance: number;
-  banco?: string;
-  tipo_cuenta?: string;
-  numero_cuenta?: string;
-  afp?: string;
-  isapre?: string;
-  pending_changes?: {
-    banco?: string;
-    tipoCuenta?: string;
-    numeroCuenta?: string;
-    afp?: string;
-    isapre?: string;
-  } | null;
 }
 
 function getToken() {
@@ -31,11 +19,6 @@ function getToken() {
 function authHeaders() {
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` };
 }
-
-const BANCOS      = ['Banco de Chile', 'BancoEstado', 'Santander', 'BCI', 'Falabella', 'Itaú', 'BICE', 'Scotiabank', 'Security', 'Otro'];
-const TIPO_CUENTA = ['Cuenta corriente', 'Cuenta vista', 'Cuenta RUT', 'Cuenta de ahorro'];
-const AFPS        = ['Capital', 'Cuprum', 'Habitat', 'Modelo', 'PlanVital', 'ProVida', 'Uno'];
-const ISAPRES     = ['Banmédica', 'Colmena', 'Cruz Blanca', 'Consalud', 'Fonasa', 'MásVida', 'Vida Tres'];
 
 export default function MisDatos() {
   const [emp,     setEmp]     = useState<Employee | null>(null);
@@ -47,16 +30,6 @@ export default function MisDatos() {
   const [saveBasic,  setSaveBasic]  = useState(false);
   const [basicError, setBasicError] = useState('');
   const [basicOk,    setBasicOk]    = useState('');
-
-  // Datos sensibles — van al workflow de aprobación
-  const [banco,          setBanco]          = useState('');
-  const [tipoCuenta,     setTipoCuenta]     = useState('');
-  const [numeroCuenta,   setNumeroCuenta]   = useState('');
-  const [afp,            setAfp]            = useState('');
-  const [isapre,         setIsapre]         = useState('');
-  const [saveSensitive,  setSaveSensitive]  = useState(false);
-  const [sensitiveError, setSensitiveError] = useState('');
-  const [sensitiveOk,    setSensitiveOk]    = useState('');
 
   useEffect(() => { loadProfile(); }, []);
 
@@ -71,13 +44,6 @@ export default function MisDatos() {
       const e: Employee = data.data;
       setEmp(e);
       setTelefono(e.telefono ?? '');
-      // Si hay cambio pendiente, mostrar los valores pendientes en el formulario
-      const p = e.pending_changes;
-      setBanco(p?.banco           ?? e.banco         ?? '');
-      setTipoCuenta(p?.tipoCuenta ?? e.tipo_cuenta   ?? '');
-      setNumeroCuenta(p?.numeroCuenta ?? e.numero_cuenta ?? '');
-      setAfp(p?.afp               ?? e.afp           ?? '');
-      setIsapre(p?.isapre         ?? e.isapre        ?? '');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error de conexión.');
     } finally { setLoading(false); }
@@ -99,33 +65,15 @@ export default function MisDatos() {
     } finally { setSaveBasic(false); }
   }
 
-  async function handleSendDataChangeRequest() {
-    setSaveSensitive(true); setSensitiveError(''); setSensitiveOk('');
-    try {
-      const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/employees/me/data-change-request`, {
-        method: 'POST', headers: authHeaders(),
-        body:   JSON.stringify({ banco, tipoCuenta, numeroCuenta, afp, isapre }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Error al enviar solicitud.');
-      setEmp(prev => prev ? { ...prev, pending_changes: { banco, tipoCuenta, numeroCuenta, afp, isapre } } : prev);
-      setSensitiveOk('Solicitud enviada. RRHH revisará y aprobará los cambios.');
-    } catch (e) {
-      setSensitiveError(e instanceof Error ? e.message : 'Error al enviar solicitud.');
-    } finally { setSaveSensitive(false); }
-  }
-
   if (loading) return <div className="section-content"><p className="loading-state">Cargando…</p></div>;
   if (error)   return <div className="section-content"><p className="error-state">{error}</p></div>;
   if (!emp)    return null;
-
-  const hasPending = !!emp.pending_changes;
 
   return (
     <div className="section-content">
       <PageHeader
         title="Mis Datos Personales"
-        subtitle="CU-EMP-05 · Actualiza tu información de contacto y datos bancarios"
+        subtitle="CU-EMP-05 · Actualiza tu información de contacto"
       />
 
       {/* Datos de solo lectura */}
@@ -165,85 +113,6 @@ export default function MisDatos() {
         </div>
       </SectionCard>
 
-      {/* Datos sensibles — requieren aprobación RRHH */}
-      <SectionCard title="Datos bancarios y previsión">
-
-        {/* Banner de estado */}
-        {hasPending ? (
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: '0.6rem',
-            background: '#fffbeb', border: '1px solid #fde68a',
-            borderRadius: '8px', padding: '0.75rem 1rem', marginBottom: '1rem',
-            fontSize: '0.78rem', color: '#92400e',
-          }}>
-            <span style={{ fontSize: '1rem' }}>⏳</span>
-            <span>
-              Tienes una solicitud de cambio <strong>pendiente de aprobación</strong>.
-              Los valores mostrados son los que solicitaste. RRHH revisará tu solicitud pronto.
-            </span>
-          </div>
-        ) : (
-          <div style={{
-            background: '#f0f9ff', border: '1px solid #bae6fd',
-            borderRadius: '8px', padding: '0.75rem 1rem', marginBottom: '1rem',
-            fontSize: '0.78rem', color: '#0369a1',
-          }}>
-            Los cambios en datos bancarios, AFP e Isapre requieren aprobación de RRHH antes de aplicarse.
-          </div>
-        )}
-
-        <div className="form-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
-          <div className="form-field">
-            <label>Banco</label>
-            <select value={banco} onChange={e => setBanco(e.target.value)} disabled={hasPending}>
-              <option value="">— Seleccionar —</option>
-              {BANCOS.map(b => <option key={b} value={b}>{b}</option>)}
-            </select>
-          </div>
-          <div className="form-field">
-            <label>Tipo de cuenta</label>
-            <select value={tipoCuenta} onChange={e => setTipoCuenta(e.target.value)} disabled={hasPending}>
-              <option value="">— Seleccionar —</option>
-              {TIPO_CUENTA.map(t => <option key={t} value={t}>{t}</option>)}
-            </select>
-          </div>
-          <div className="form-field">
-            <label>Número de cuenta</label>
-            <input
-              type="text"
-              value={numeroCuenta}
-              onChange={e => setNumeroCuenta(e.target.value)}
-              placeholder="12345678"
-              disabled={hasPending}
-            />
-          </div>
-          <div className="form-field">
-            <label>AFP</label>
-            <select value={afp} onChange={e => setAfp(e.target.value)} disabled={hasPending}>
-              <option value="">— Seleccionar —</option>
-              {AFPS.map(a => <option key={a} value={a}>{a}</option>)}
-            </select>
-          </div>
-          <div className="form-field">
-            <label>Isapre / Fonasa</label>
-            <select value={isapre} onChange={e => setIsapre(e.target.value)} disabled={hasPending}>
-              <option value="">— Seleccionar —</option>
-              {ISAPRES.map(i => <option key={i} value={i}>{i}</option>)}
-            </select>
-          </div>
-        </div>
-
-        {sensitiveError && <p className="form-error">{sensitiveError}</p>}
-        {sensitiveOk    && <p style={{ fontSize: '0.82rem', color: '#22c55e', margin: '0.5rem 0' }}>{sensitiveOk}</p>}
-
-        {!hasPending && (
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '0.75rem' }}>
-            <button className="btn-primary" onClick={handleSendDataChangeRequest} disabled={saveSensitive}>
-              {saveSensitive ? 'Enviando…' : 'Solicitar cambio a RRHH'}
-            </button>
-          </div>
-        )}
-      </SectionCard>
     </div>
   );
 }

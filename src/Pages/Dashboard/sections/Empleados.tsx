@@ -16,11 +16,6 @@ interface Employee {
   manager_id?:      string;
   vacation_balance: number;
   status:           'active' | 'inactive' | 'on_leave';
-  banco?:           string;
-  tipo_cuenta?:     string;
-  numero_cuenta?:   string;
-  afp?:             string;
-  isapre?:          string;
   created_at?:      string;
   updated_at?:      string;
 }
@@ -37,11 +32,6 @@ interface FormData {
   managerId:       string;
   vacationBalance: string;
   status:          'active' | 'inactive' | 'on_leave';
-  banco:           string;
-  tipoCuenta:      string;
-  numeroCuenta:    string;
-  afp:             string;
-  isapre:          string;
   createUser:      boolean;
   password:        string;
   role:            'employee' | 'manager';
@@ -59,11 +49,6 @@ const EMPTY_FORM: FormData = {
   managerId:       '',
   vacationBalance: '0',
   status:          'active',
-  banco:           '',
-  tipoCuenta:      '',
-  numeroCuenta:    '',
-  afp:             '',
-  isapre:          '',
   createUser:      true,
   password:        '',
   role:            'employee',
@@ -82,11 +67,6 @@ function empToForm(emp: Employee): FormData {
     managerId:       emp.manager_id      ?? '',
     vacationBalance: String(emp.vacation_balance ?? 0),
     status:          emp.status,
-    banco:           emp.banco           ?? '',
-    tipoCuenta:      emp.tipo_cuenta     ?? '',
-    numeroCuenta:    emp.numero_cuenta   ?? '',
-    afp:             emp.afp             ?? '',
-    isapre:          emp.isapre          ?? '',
     createUser:      false,
     password:        '',
     role:            'employee',
@@ -124,16 +104,6 @@ function statusVariant(s: Employee['status']): 'success' | 'warning' | 'default'
 function fmtDate(d?: string) {
   if (!d) return '—';
   return new Date(d).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
-}
-
-function tipoCuentaLabel(t?: string) {
-  const map: Record<string, string> = {
-    cuenta_corriente:    'Cuenta corriente',
-    cuenta_vista:        'Cuenta vista',
-    cuenta_ahorro:       'Cuenta de ahorro',
-    chequera_electronica: 'Chequera electrónica',
-  };
-  return t ? (map[t] ?? t) : '—';
 }
 
 // ── Sub-component: info field ─────────────────────────────────────────────────
@@ -277,54 +247,6 @@ function FormFields({ form, setForm, isEdit, employees, editingId }: FormFieldsP
         </div>
       </div>
 
-      <p className="form-section-label">Datos bancarios y previsión</p>
-      <div className="form-grid">
-        <div className="form-field">
-          <label>Banco</label>
-          <input
-            placeholder="Banco Estado"
-            value={form.banco}
-            onChange={e => setForm(f => ({ ...f, banco: e.target.value }))}
-          />
-        </div>
-        <div className="form-field">
-          <label>Tipo de cuenta</label>
-          <select
-            value={form.tipoCuenta}
-            onChange={e => setForm(f => ({ ...f, tipoCuenta: e.target.value }))}
-          >
-            <option value="">Seleccionar…</option>
-            <option value="cuenta_corriente">Cuenta corriente</option>
-            <option value="cuenta_vista">Cuenta vista</option>
-            <option value="cuenta_ahorro">Cuenta de ahorro</option>
-            <option value="chequera_electronica">Chequera electrónica</option>
-          </select>
-        </div>
-        <div className="form-field">
-          <label>Número de cuenta</label>
-          <input
-            placeholder="00000000"
-            value={form.numeroCuenta}
-            onChange={e => setForm(f => ({ ...f, numeroCuenta: e.target.value }))}
-          />
-        </div>
-        <div className="form-field">
-          <label>AFP</label>
-          <input
-            placeholder="Capital"
-            value={form.afp}
-            onChange={e => setForm(f => ({ ...f, afp: e.target.value }))}
-          />
-        </div>
-        <div className="form-field">
-          <label>Isapre / Fonasa</label>
-          <input
-            placeholder="Fonasa"
-            value={form.isapre}
-            onChange={e => setForm(f => ({ ...f, isapre: e.target.value }))}
-          />
-        </div>
-      </div>
     </>
   );
 }
@@ -399,11 +321,6 @@ export default function Empleados() {
     if (form.telefono.trim())     body.telefono     = form.telefono.trim();
     if (form.departamento.trim()) body.departamento = form.departamento.trim();
     if (form.managerId.trim())    body.managerId    = form.managerId.trim();
-    if (form.banco.trim())        body.banco        = form.banco.trim();
-    if (form.tipoCuenta.trim())   body.tipoCuenta   = form.tipoCuenta.trim();
-    if (form.numeroCuenta.trim()) body.numeroCuenta = form.numeroCuenta.trim();
-    if (form.afp.trim())          body.afp          = form.afp.trim();
-    if (form.isapre.trim())       body.isapre       = form.isapre.trim();
     return body;
   }
 
@@ -638,15 +555,6 @@ export default function Empleados() {
                 <InfoField label="Fecha contrato"  value={fmtDate(viewEmp.fecha_contrato)} />
                 <InfoField label="Jefe directo"    value={viewEmp.manager_id} />
                 <InfoField label="Días vacaciones" value={viewEmp.vacation_balance} />
-              </div>
-
-              <p className="form-section-label">Datos bancarios y previsión</p>
-              <div className="info-grid">
-                <InfoField label="Banco"           value={viewEmp.banco} />
-                <InfoField label="Tipo de cuenta"  value={tipoCuentaLabel(viewEmp.tipo_cuenta)} />
-                <InfoField label="N° de cuenta"    value={viewEmp.numero_cuenta} />
-                <InfoField label="AFP"             value={viewEmp.afp} />
-                <InfoField label="Isapre / Fonasa" value={viewEmp.isapre} />
               </div>
 
               {(viewEmp.created_at || viewEmp.updated_at) && (
