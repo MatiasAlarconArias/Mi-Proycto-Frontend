@@ -33,6 +33,9 @@ function authHeaders() {
 function fmtDate(d: string) {
   return new Date(d).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
 }
+function fmtVacationDays(days: number) {
+  return new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(days);
+}
 
 const STATUS_BADGE: Record<LeaveRequest['status'], { label: string; variant: 'success' | 'warning' | 'default' }> = {
   pending:   { label: 'Pendiente',  variant: 'warning' },
@@ -157,7 +160,7 @@ export default function MisVacaciones() {
         display: 'flex', alignItems: 'center', gap: '1rem',
       }}>
         <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--orange)', lineHeight: 1 }}>
-          {emp?.vacation_balance ?? 0}
+          {fmtVacationDays(emp?.vacation_balance ?? 0)}
         </div>
         <div>
           <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--black)' }}>días disponibles</div>
@@ -239,7 +242,7 @@ export default function MisVacaciones() {
             <div className="modal-header">
               <div>
                 <div className="modal-title">Solicitar vacaciones</div>
-                <div className="modal-subtitle">Saldo disponible: {emp?.vacation_balance ?? 0} días</div>
+                <div className="modal-subtitle">Saldo disponible: {fmtVacationDays(emp?.vacation_balance ?? 0)} días</div>
               </div>
               <button className="modal-close" onClick={closeModal}>×</button>
             </div>

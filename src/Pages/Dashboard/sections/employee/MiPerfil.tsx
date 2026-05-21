@@ -25,6 +25,10 @@ function fmtDate(d: string) {
   });
 }
 
+function fmtVacationDays(days: number) {
+  return new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(days);
+}
+
 function antiguedad(fechaContrato: string) {
   const inicio = new Date(fechaContrato);
   const hoy = new Date();
@@ -104,7 +108,7 @@ export default function MiPerfil() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
         <MetricCard
           label="Días de vacaciones"
-          value={`${emp.vacation_balance ?? 0}`}
+          value={fmtVacationDays(emp.vacation_balance ?? 0)}
           unit="días disponibles"
           accent="var(--orange)"
           onClick={() => navigate('/dashboard/mis-vacaciones')}

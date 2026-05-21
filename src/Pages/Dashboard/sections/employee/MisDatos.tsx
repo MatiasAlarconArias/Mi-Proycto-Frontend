@@ -19,6 +19,9 @@ function getToken() {
 function authHeaders() {
   return { 'Content-Type': 'application/json', Authorization: `Bearer ${getToken()}` };
 }
+function fmtVacationDays(days: number) {
+  return new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(days);
+}
 
 export default function MisDatos() {
   const [emp,     setEmp]     = useState<Employee | null>(null);
@@ -74,6 +77,7 @@ export default function MisDatos() {
       <PageHeader
         title="Mis Datos Personales"
         subtitle="CU-EMP-05 · Actualiza tu información de contacto"
+        action={<button type="button" className="btn-outline">Cambiar contraseña</button>}
       />
 
       {/* Datos de solo lectura */}
@@ -84,7 +88,7 @@ export default function MisDatos() {
           <InfoField label="Cargo"              value={emp.cargo || '—'} />
           <InfoField label="Departamento"       value={emp.departamento || '—'} />
           <InfoField label="Fecha de contrato"  value={new Date(emp.fecha_contrato).toLocaleDateString('es-CL')} />
-          <InfoField label="Saldo vacaciones"   value={`${emp.vacation_balance ?? 0} días`} />
+          <InfoField label="Saldo vacaciones"   value={`${fmtVacationDays(emp.vacation_balance ?? 0)} días`} />
         </div>
         <p style={{ fontSize: '0.75rem', color: 'var(--gray-400)', margin: 0 }}>
           Para cambiar estos datos, contacta a RRHH directamente.
