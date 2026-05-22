@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./FormLogin.css";
 import Logo from "../../img/logo.webp";
 
@@ -103,9 +103,9 @@ export default function FormLogin() {
             <span className="custom-check" />
             <span className="remember-label">Recordarme</span>
           </label>
-          <a href="#" className="forgot-link">
+          <Link to="/recuperar-contrasena/codigo" className="forgot-link">
             ¿Olvidaste tu contraseña?
-          </a>
+          </Link>
         </div>
 
         <button className="btn-login" onClick={handleLogin} disabled={loading}>

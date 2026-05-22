@@ -1,6 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import FormLogin    from './Pages/Login/FormLogin';
+import ResetPasswordCode from './Pages/Login/ResetPasswordCode';
+import NewPassword from './Pages/Login/NewPassword';
 import Dashboard    from './Pages/Dashboard/Dashboard';
 
 // Admin RRHH sections
@@ -49,6 +51,8 @@ export default function App() {
     <Router>
       <Routes>
         <Route path="/" element={<FormLogin />} />
+        <Route path="/recuperar-contrasena/codigo" element={<ResetPasswordCode />} />
+        <Route path="/recuperar-contrasena/nueva" element={<NewPassword />} />
 
         <Route
           path="/dashboard"

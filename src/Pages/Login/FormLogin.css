@@ -132,6 +132,16 @@
   margin-bottom: 1rem;
 }
 
+.login-success {
+  font-size: 0.8rem;
+  color: #16784a;
+  background: #f0fdf7;
+  border: 1px solid #bbf7d0;
+  border-radius: 7px;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 1rem;
+}
+
 .btn-login:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -180,6 +190,103 @@
   font-weight: 500;
 }
 
+.reset-code-card {
+  max-width: 430px;
+}
+
+.reset-code-group {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.reset-code-input {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  background: var(--gray-50);
+  color: var(--black);
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.reset-code-input:focus {
+  border-color: var(--orange);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(242, 99, 34, 0.08);
+}
+
+.reset-code-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.password-visibility {
+  margin: -0.35rem 0 1rem;
+}
+
+.password-rules {
+  display: grid;
+  gap: 0.45rem;
+  list-style: none;
+  margin-bottom: 1.25rem;
+}
+
+.password-rules li {
+  position: relative;
+  padding-left: 1.05rem;
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.password-rules li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.43rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gray-400);
+}
+
+.password-rules .rule-ok {
+  color: #16784a;
+}
+
+.password-rules .rule-ok::before {
+  background: #22c55e;
+}
+
+.link-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--gray-500);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link-button:hover,
+.forgot-link:hover,
+.login-card-footer a:hover {
+  text-decoration: underline;
+}
+
 .btn-login {
   width: 100%;
   padding: 0.75rem;
@@ -219,5 +326,14 @@
 @media (max-width: 480px) {
   .login-card {
     padding: 2rem 1.5rem;
+  }
+
+  .reset-code-group {
+    gap: 0.4rem;
+  }
+
+  .reset-code-actions {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
