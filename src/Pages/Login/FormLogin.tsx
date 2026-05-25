@@ -30,7 +30,7 @@ export default function FormLogin() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.message || "Credenciales incorrectas.");
+        setError(data.error || data.message || "Credenciales incorrectas.");
         return;
       }
 

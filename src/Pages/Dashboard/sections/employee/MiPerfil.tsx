@@ -143,6 +143,18 @@ export default function MiPerfil() {
         </button>
       </SectionCard>
 
+      <SectionCard title="Seguridad">
+        <div style={{ display: 'grid', gap: '0.75rem' }}>
+          <button
+            className="btn-outline"
+            style={{ justifySelf: 'start' }}
+            onClick={() => navigate('/cambiar-contrasenha/codigo')}
+          >
+            Cambiar contrasena
+          </button>
+        </div>
+      </SectionCard>
+
       {/* Accesos rápidos */}
       <SectionCard title="Accesos rápidos">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.75rem' }}>

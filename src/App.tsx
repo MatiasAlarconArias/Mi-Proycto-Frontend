@@ -53,6 +53,8 @@ export default function App() {
         <Route path="/" element={<FormLogin />} />
         <Route path="/recuperar-contrasena/codigo" element={<ResetPasswordCode />} />
         <Route path="/recuperar-contrasena/nueva" element={<NewPassword />} />
+        <Route path="/cambiar-contrasenha/codigo" element={<ResetPasswordCode />} />
+        <Route path="/cambiar-contrasenha" element={<NewPassword />} />
 
         <Route
           path="/dashboard"
