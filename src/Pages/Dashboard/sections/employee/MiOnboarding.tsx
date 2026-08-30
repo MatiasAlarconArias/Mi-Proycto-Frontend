@@ -80,7 +80,7 @@ export default function MiOnboarding() {
         {
           method: 'PATCH',
           headers: authHeaders(),
-          body: JSON.stringify({ employeeId: emp.id }),
+          body: JSON.stringify({}),
         }
       );
       const data = await res.json();

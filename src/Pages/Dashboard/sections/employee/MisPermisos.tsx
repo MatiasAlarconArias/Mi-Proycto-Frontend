@@ -86,7 +86,7 @@ export default function MisPermisos() {
     try {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/leave-requests`, {
         method: 'POST', headers: authHeaders(),
-        body: JSON.stringify({ employeeId: emp.id, type: permType, startDate, endDate, employeeNotes: notes }),
+        body: JSON.stringify({ type: permType, startDate, endDate, employeeNotes: notes }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Error al enviar.');
@@ -101,7 +101,7 @@ export default function MisPermisos() {
     setCancelling(id);
     try {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/leave-requests/${id}/cancel`, {
-        method: 'PATCH', headers: authHeaders(), body: JSON.stringify({ employeeId: emp.id }),
+        method: 'PATCH', headers: authHeaders(), body: JSON.stringify({}),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Error al cancelar.');

@@ -111,7 +111,7 @@ export default function MisCertificados() {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/certificates`, {
         method: 'POST',
         headers: authHeaders(),
-        body: JSON.stringify({ employeeId: employee.id, type }),
+        body: JSON.stringify({ type }),
       });
 
       if (!response.ok) throw new Error(await getErrorMessage(response));

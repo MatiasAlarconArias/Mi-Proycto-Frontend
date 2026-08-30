@@ -102,7 +102,7 @@ export default function MisVacaciones() {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/leave-requests`, {
         method: 'POST',
         headers: authHeaders(),
-        body: JSON.stringify({ employeeId: emp.id, type: 'vacation', startDate, endDate, employeeNotes: notes }),
+        body: JSON.stringify({ type: 'vacation', startDate, endDate, employeeNotes: notes }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Error al enviar solicitud.');
@@ -122,7 +122,7 @@ export default function MisVacaciones() {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/leave-requests/${id}/cancel`, {
         method: 'PATCH',
         headers: authHeaders(),
-        body: JSON.stringify({ employeeId: emp.id }),
+        body: JSON.stringify({}),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Error al cancelar.');

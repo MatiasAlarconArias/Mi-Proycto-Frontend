@@ -39,6 +39,12 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return getToken() ? <>{children}</> : <Navigate to="/" replace />;
 }
 
+function RoleRoute({ roles, children }: { roles: string[]; children: React.ReactNode }) {
+  return roles.includes(getRole() ?? '')
+    ? <>{children}</>
+    : <Navigate to="/dashboard" replace />;
+}
+
 function DashboardIndex() {
   const role = getRole();
   if (role === 'employee') return <Navigate to="mi-perfil" replace />;
@@ -67,21 +73,21 @@ export default function App() {
           <Route index element={<DashboardIndex />} />
 
           {/* Admin RRHH / Manager / Superadmin */}
-          <Route path="empleados"    element={<Empleados />}    />
-          <Route path="organigrama"  element={<Organigrama />}  />
-          <Route path="feriados"     element={<Feriados />}     />
-          <Route path="aprobaciones"      element={<Aprobaciones />}     />
-          <Route path="ausencias-equipo"  element={<AusenciasEquipo />}  />
-          <Route path="plantillas"        element={<Plantillas />}       />
-          <Route path="audittrail"   element={<AuditTrail />}   />
+          <Route path="empleados" element={<RoleRoute roles={['admin_rrhh', 'superadmin']}><Empleados /></RoleRoute>} />
+          <Route path="organigrama" element={<RoleRoute roles={['admin_rrhh', 'superadmin']}><Organigrama /></RoleRoute>} />
+          <Route path="feriados" element={<RoleRoute roles={['admin_rrhh', 'superadmin']}><Feriados /></RoleRoute>} />
+          <Route path="aprobaciones" element={<RoleRoute roles={['manager', 'admin_rrhh', 'superadmin']}><Aprobaciones /></RoleRoute>} />
+          <Route path="ausencias-equipo" element={<RoleRoute roles={['manager', 'admin_rrhh', 'superadmin']}><AusenciasEquipo /></RoleRoute>} />
+          <Route path="plantillas" element={<RoleRoute roles={['admin_rrhh', 'superadmin']}><Plantillas /></RoleRoute>} />
+          <Route path="audittrail" element={<RoleRoute roles={['admin_rrhh', 'superadmin']}><AuditTrail /></RoleRoute>} />
 
           {/* Employee self-service */}
-          <Route path="mi-perfil"         element={<MiPerfil />}         />
-          <Route path="mis-vacaciones"    element={<MisVacaciones />}    />
-          <Route path="mis-permisos"      element={<MisPermisos />}      />
-          <Route path="mis-certificados"  element={<MisCertificados />}  />
-          <Route path="mis-datos"         element={<MisDatos />}         />
-          <Route path="calendario-equipo" element={<CalendarioEquipo />} />
+          <Route path="mi-perfil" element={<RoleRoute roles={['employee', 'manager']}><MiPerfil /></RoleRoute>} />
+          <Route path="mis-vacaciones" element={<RoleRoute roles={['employee', 'manager']}><MisVacaciones /></RoleRoute>} />
+          <Route path="mis-permisos" element={<RoleRoute roles={['employee', 'manager']}><MisPermisos /></RoleRoute>} />
+          <Route path="mis-certificados" element={<RoleRoute roles={['employee', 'manager']}><MisCertificados /></RoleRoute>} />
+          <Route path="mis-datos" element={<RoleRoute roles={['employee', 'manager']}><MisDatos /></RoleRoute>} />
+          <Route path="calendario-equipo" element={<RoleRoute roles={['employee', 'manager']}><CalendarioEquipo /></RoleRoute>} />
         </Route>
       </Routes>
     </Router>
