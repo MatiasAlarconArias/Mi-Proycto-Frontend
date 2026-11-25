@@ -361,8 +361,9 @@ export default function Plantillas() {
                   style={{
                     width: '100%',
                     padding: '0.6rem 0.85rem',
-                    border: '1px solid var(--gray-200)',
-                    borderRadius: '7px',
+                    border: '1px solid transparent',
+                    borderRadius: '9px',
+                    boxShadow: 'var(--shadow-xs)',
                     fontFamily: '"Geist Mono", "Courier New", monospace',
                     fontSize: '0.76rem',
                     lineHeight: 1.5,

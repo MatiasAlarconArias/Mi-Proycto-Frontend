@@ -233,7 +233,8 @@ export default function Aprobaciones() {
                           onChange={e => setRejectReason(e.target.value)}
                           style={{
                             width: '100%', padding: '0.55rem 0.8rem',
-                            border: '1px solid var(--gray-200)', borderRadius: '7px',
+                            border: '1px solid transparent', borderRadius: '9px',
+                            boxShadow: 'var(--shadow-xs)', background: 'var(--gray-50)',
                             fontFamily: 'inherit', fontSize: '0.82rem',
                             resize: 'vertical', outline: 'none',
                           }}

@@ -124,8 +124,8 @@ export default function MiOnboarding() {
 
       {/* Resumen */}
       <div style={{
-        background: 'var(--gray-50)', border: '1px solid var(--gray-100)',
-        borderRadius: '10px', padding: '1.25rem', marginBottom: '1.25rem',
+        background: '#fff', border: 'none', boxShadow: 'var(--shadow-sm)',
+        borderRadius: '14px', padding: '1.25rem', marginBottom: '1.25rem',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <div>
@@ -167,9 +167,10 @@ export default function MiOnboarding() {
 
             return (
               <div key={task.id} style={{
-                background: isCompleted ? '#f0fdf4' : 'var(--gray-50)',
-                border: `1px solid ${isCompleted ? '#bbf7d0' : 'var(--gray-100)'}`,
-                borderRadius: '10px', padding: '1rem 1.25rem',
+                background: isCompleted ? '#f0fdf4' : '#fff',
+                border: 'none',
+                boxShadow: isCompleted ? '0 6px 18px rgba(22, 163, 74, 0.08)' : 'var(--shadow-xs)',
+                borderRadius: '12px', padding: '1rem 1.25rem',
                 opacity: isBlocked ? 0.6 : 1,
               }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>

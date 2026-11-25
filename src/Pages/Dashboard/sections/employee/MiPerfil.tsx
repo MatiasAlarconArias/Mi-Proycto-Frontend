@@ -69,8 +69,8 @@ export default function MiPerfil() {
       {/* Header de perfil */}
       <div style={{
         display: 'flex', alignItems: 'center', gap: '1.5rem',
-        background: 'var(--gray-50)', border: '1px solid var(--gray-100)',
-        borderRadius: '12px', padding: '1.5rem', marginBottom: '1.5rem',
+        background: '#fff', border: 'none', boxShadow: 'var(--shadow-sm)',
+        borderRadius: '14px', padding: '1.5rem', marginBottom: '1.5rem',
       }}>
         <div style={{
           width: 64, height: 64, borderRadius: '50%',
@@ -176,13 +176,13 @@ function MetricCard({ label, value, unit, accent, onClick }: {
     <button
       onClick={onClick}
       style={{
-        background: 'var(--gray-50)', border: `1px solid var(--gray-100)`,
-        borderRadius: '10px', padding: '1.25rem', textAlign: 'left',
-        cursor: 'pointer', transition: 'border-color 0.15s',
+        background: '#fff', border: 'none', boxShadow: 'var(--shadow-sm)',
+        borderRadius: '14px', padding: '1.25rem', textAlign: 'left',
+        cursor: 'pointer', transition: 'transform 0.15s, box-shadow 0.15s',
         width: '100%',
       }}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = accent)}
-      onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--gray-100)')}
+      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = `0 12px 28px ${accent}18`; }}
+      onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = 'var(--shadow-sm)'; }}
     >
       <div style={{ fontSize: '0.7rem', color: 'var(--gray-400)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
         {label}
@@ -200,8 +200,8 @@ function MetricCard({ label, value, unit, accent, onClick }: {
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{
-      background: 'var(--gray-50)', border: '1px solid var(--gray-100)',
-      borderRadius: '10px', padding: '1.25rem', marginBottom: '1rem',
+      background: '#fff', border: 'none', boxShadow: 'var(--shadow-sm)',
+      borderRadius: '14px', padding: '1.25rem', marginBottom: '1rem',
     }}>
       <h3 style={{ margin: '0 0 1rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--black)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
         {title}
@@ -225,15 +225,15 @@ function QuickLink({ label, onClick }: { label: string; onClick: () => void }) {
     <button
       onClick={onClick}
       style={{
-        background: '#fff', border: '1px solid var(--gray-100)',
-        borderRadius: '8px', padding: '0.75rem 1rem',
+        background: '#fff', border: 'none', boxShadow: 'var(--shadow-xs)',
+        borderRadius: '10px', padding: '0.75rem 1rem',
         textAlign: 'left', cursor: 'pointer', fontSize: '0.83rem',
-        color: 'var(--black)', fontWeight: 500, transition: 'border-color 0.15s, color 0.15s',
+        color: 'var(--black)', fontWeight: 500, transition: 'box-shadow 0.15s, color 0.15s',
       }}
-      onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--orange)'; e.currentTarget.style.color = 'var(--orange)'; }}
-      onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--gray-100)'; e.currentTarget.style.color = 'var(--black)'; }}
+      onMouseEnter={e => { e.currentTarget.style.boxShadow = 'var(--shadow-sm)'; e.currentTarget.style.color = 'var(--orange)'; }}
+      onMouseLeave={e => { e.currentTarget.style.boxShadow = 'var(--shadow-xs)'; e.currentTarget.style.color = 'var(--black)'; }}
     >
-      {label} →
+      {label}
     </button>
   );
 }

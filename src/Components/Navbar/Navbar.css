@@ -145,17 +145,18 @@
   width: 100%;
   padding: 0.45rem;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: none;
   border-radius: 6px;
   color: #555;
   font-family: "Geist", system-ui, sans-serif;
   font-size: 0.74rem;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
 }
 
 .sidebar-logout:hover {
   background: rgba(255, 255, 255, 0.05);
   color: #999;
-  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
 }

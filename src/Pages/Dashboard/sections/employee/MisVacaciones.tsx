@@ -155,8 +155,8 @@ export default function MisVacaciones() {
 
       {/* Saldo */}
       <div style={{
-        background: 'var(--gray-50)', border: '1px solid var(--gray-100)',
-        borderRadius: '10px', padding: '1rem 1.25rem', marginBottom: '1.25rem',
+        background: '#fff', border: 'none', boxShadow: 'var(--shadow-sm)',
+        borderRadius: '14px', padding: '1rem 1.25rem', marginBottom: '1.25rem',
         display: 'flex', alignItems: 'center', gap: '1rem',
       }}>
         <div style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--orange)', lineHeight: 1 }}>

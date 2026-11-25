@@ -141,8 +141,9 @@ export default function OnboardingEquipo() {
                   return (
                     <div key={o.onboarding_id} style={{
                       background: '#fff',
-                      border: '1px solid var(--gray-100)',
-                      borderRadius: '10px',
+                      border: 'none',
+                      boxShadow: 'var(--shadow-sm)',
+                      borderRadius: '14px',
                       overflow: 'hidden',
                     }}>
                       {/* Cabecera de la card */}
@@ -238,7 +239,8 @@ export default function OnboardingEquipo() {
                                 padding: '0.55rem 0.75rem',
                                 background: task.completed ? '#f0fdf4' : '#fafafa',
                                 borderRadius: '7px',
-                                border: `1px solid ${task.completed ? '#bbf7d0' : 'var(--gray-100)'}`,
+                                border: 'none',
+                                boxShadow: task.completed ? '0 4px 14px rgba(22, 163, 74, 0.08)' : 'var(--shadow-xs)',
                               }}>
                                 <div style={{
                                   width: 18, height: 18, borderRadius: '50%', flexShrink: 0, marginTop: '0.05rem',
@@ -301,8 +303,9 @@ export default function OnboardingEquipo() {
                 {completed.map(o => (
                   <div key={o.onboarding_id} style={{
                     background: '#f0fdf4',
-                    border: '1px solid #bbf7d0',
-                    borderRadius: '10px',
+                    border: 'none',
+                    boxShadow: '0 8px 22px rgba(22, 163, 74, 0.09)',
+                    borderRadius: '12px',
                     padding: '0.85rem 1.1rem',
                     display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap',
                   }}>
@@ -343,8 +346,9 @@ function StatCard({ label, value, color }: { label: string; value: number; color
   return (
     <div style={{
       background: '#fff',
-      border: '1px solid var(--gray-100)',
-      borderRadius: '10px',
+      border: 'none',
+      boxShadow: 'var(--shadow-sm)',
+      borderRadius: '14px',
       padding: '0.9rem 1.4rem',
       minWidth: 130,
       flex: '1 1 130px',

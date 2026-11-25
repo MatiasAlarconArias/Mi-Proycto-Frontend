@@ -143,8 +143,8 @@ export default function MisDatos() {
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{
-      background: 'var(--gray-50)', border: '1px solid var(--gray-100)',
-      borderRadius: '10px', padding: '1.25rem', marginBottom: '1rem',
+      background: '#fff', border: 'none', boxShadow: 'var(--shadow-sm)',
+      borderRadius: '14px', padding: '1.25rem', marginBottom: '1rem',
     }}>
       <h3 style={{ margin: '0 0 1rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--black)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
         {title}

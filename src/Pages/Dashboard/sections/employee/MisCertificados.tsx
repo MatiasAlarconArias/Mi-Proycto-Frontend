@@ -163,9 +163,10 @@ export default function MisCertificados() {
 
             return (
               <div key={type} style={{
-                background: 'var(--gray-50)',
-                border: '1px solid var(--gray-100)',
-                borderRadius: '12px',
+                background: '#fff',
+                border: 'none',
+                boxShadow: 'var(--shadow-sm)',
+                borderRadius: '14px',
                 padding: '1.25rem',
                 display: 'flex',
                 flexDirection: 'column',

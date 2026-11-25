@@ -218,7 +218,7 @@ export default function CalendarioEquipo() {
       {loading && <p className="loading-state" style={{ marginBottom: '0.75rem' }}>Actualizando…</p>}
 
       {/* Grid del calendario */}
-      <div style={{ border: '1px solid var(--gray-100)', borderRadius: '10px', overflow: 'hidden', background: '#fff' }}>
+      <div style={{ border: 'none', boxShadow: 'var(--shadow-sm)', borderRadius: '14px', overflow: 'hidden', background: '#fff' }}>
         {/* Encabezados días */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', background: 'var(--gray-50)', borderBottom: '1px solid var(--gray-100)' }}>
           {DOW.map(d => (

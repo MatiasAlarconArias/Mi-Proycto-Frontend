@@ -392,7 +392,7 @@ export default function Onboarding() {
               )}
 
               {assignError && <p className="form-error" style={{ marginTop: 0 }}>{assignError}</p>}
-              {assignOk    && <p style={{ fontSize: '0.82rem', color: '#16a34a', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '7px', padding: '0.55rem 0.85rem', marginTop: 0 }}>{assignOk}</p>}
+              {assignOk    && <p style={{ fontSize: '0.82rem', color: '#16a34a', background: '#f0fdf4', border: 'none', boxShadow: '0 4px 14px rgba(22, 163, 74, 0.08)', borderRadius: '8px', padding: '0.55rem 0.85rem', marginTop: 0 }}>{assignOk}</p>}
 
               <div className="modal-footer" style={{ paddingLeft: 0, paddingRight: 0 }}>
                 <button className="btn-outline" onClick={closeAssign}>Cerrar</button>
@@ -495,7 +495,8 @@ export default function Onboarding() {
                           padding: '0.65rem 0.85rem',
                           background: 'var(--gray-50)',
                           borderRadius: '8px',
-                          border: '1px solid var(--gray-150)',
+                          border: 'none',
+                          boxShadow: 'var(--shadow-xs)',
                         }}
                       >
                         <span style={{
@@ -554,7 +555,8 @@ export default function Onboarding() {
                 <div style={{
                   padding: '0.85rem 1rem',
                   background: '#fff5f5',
-                  border: '1px solid #fecaca',
+                  border: 'none',
+                  boxShadow: '0 4px 14px rgba(185, 28, 28, 0.08)',
                   borderRadius: '8px',
                   display: 'flex',
                   alignItems: 'center',

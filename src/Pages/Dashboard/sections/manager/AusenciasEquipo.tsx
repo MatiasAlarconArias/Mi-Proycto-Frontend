@@ -175,10 +175,11 @@ export default function AusenciasEquipo() {
   const viewBtnStyle = (v: ViewMode): React.CSSProperties => ({
     padding: '0.35rem 0.85rem',
     fontSize: '0.78rem', fontWeight: 500, fontFamily: 'inherit',
-    border: '1px solid var(--gray-200)',
+    border: 'none',
     background: viewMode === v ? 'var(--orange)' : '#fff',
     color:      viewMode === v ? '#fff'          : 'var(--gray-600)',
-    cursor: 'pointer', borderRadius: v === 'calendar' ? '6px 0 0 6px' : '0 6px 6px 0',
+    cursor: 'pointer', borderRadius: v === 'calendar' ? '8px 0 0 8px' : '0 8px 8px 0',
+    boxShadow: viewMode === v ? '0 5px 14px rgba(242, 99, 34, 0.16)' : 'var(--shadow-xs)',
     transition: 'all 0.15s',
   });
 
@@ -249,7 +250,7 @@ export default function AusenciasEquipo() {
       {/* ── Vista: Calendario ── */}
       {!loading && viewMode === 'calendar' && (
         <>
-          <div style={{ border: '1px solid var(--gray-100)', borderRadius: '10px', overflow: 'hidden', background: '#fff' }}>
+          <div style={{ border: 'none', boxShadow: 'var(--shadow-sm)', borderRadius: '14px', overflow: 'hidden', background: '#fff' }}>
             {/* Encabezados */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', background: 'var(--gray-50)', borderBottom: '1px solid var(--gray-100)' }}>
               {DOW.map(d => (
@@ -414,8 +415,9 @@ export default function AusenciasEquipo() {
               return (
                 <div key={name} style={{
                   background: '#fff',
-                  border: '1px solid var(--gray-100)',
-                  borderRadius: '8px',
+                  border: 'none',
+                  boxShadow: 'var(--shadow-xs)',
+                  borderRadius: '10px',
                   padding: '0.65rem 1rem',
                   minWidth: 160,
                 }}>
@@ -458,7 +460,7 @@ export default function AusenciasEquipo() {
               .filter(h => { const d = toLocalDate(h.date); return d.getFullYear() === year && d.getMonth() === month; })
               .map(h => (
                 <div key={h.id} style={{
-                  background: '#fff1f2', border: '1px solid #fecdd3',
+                  background: '#fff1f2', border: 'none', boxShadow: '0 4px 14px rgba(225, 29, 72, 0.08)',
                   borderRadius: '6px', padding: '0.45rem 0.8rem',
                   fontSize: '0.78rem',
                 }}>
